@@ -8,6 +8,12 @@ const subjectSchema =
       required: true,
     },
 
+    subjectId: {
+      type: String,
+      required: true,
+      unique: true,
+    },
+
     code: {
       type: String,
       required: true,
@@ -16,6 +22,12 @@ const subjectSchema =
     faculty: {
       type: String,
     },
+
+    hardness: {
+      type: Number,
+      required: true,
+    },
+
   });
 
 export default mongoose.model(

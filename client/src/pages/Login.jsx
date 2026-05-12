@@ -13,7 +13,7 @@ function Login() {
 
   const [form, setForm] =
     useState({
-      email: "",
+      loginId: "",
       password: "",
     });
 
@@ -32,7 +32,10 @@ function Login() {
 
     setError("");
 
-    if (!form.email || !form.password) {
+    if (
+      !form.loginId ||
+      !form.password
+    ) {
       return setError(
         "Please fill all fields"
       );
@@ -98,26 +101,30 @@ function Login() {
           </div>
         )}
 
+        {/* EMAIL OR STUDENT ID */}
+
         <div className="mb-4">
 
           <label className="block mb-2 font-medium">
-            Email
+            Email or Student ID
           </label>
 
           <input
-            type="email"
-            placeholder="Enter email"
+            type="text"
+            placeholder="Enter email or student ID"
             className="w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-            value={form.email}
+            value={form.loginId}
             onChange={(e) =>
               setForm({
                 ...form,
-                email: e.target.value,
+                loginId: e.target.value,
               })
             }
           />
 
         </div>
+
+        {/* PASSWORD */}
 
         <div className="mb-6">
 
@@ -164,6 +171,8 @@ function Login() {
 
         </div>
 
+        {/* LOGIN BUTTON */}
+
         <button
           disabled={loading}
           className="w-full bg-blue-600 hover:bg-blue-700 transition text-white p-3 rounded-lg font-semibold"
@@ -174,6 +183,8 @@ function Login() {
               : "Login"
           }
         </button>
+
+        {/* REGISTER */}
 
         <p className="text-center mt-6 text-gray-600">
 

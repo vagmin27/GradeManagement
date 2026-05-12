@@ -20,3 +20,27 @@ export const getStudents =
       });
     }
   };
+
+
+export const deleteStudent =
+  async (req, res) => {
+
+    try {
+
+      await User.findByIdAndDelete(
+        req.params.id
+      );
+
+      res.json({
+        message:
+          "Student Removed Successfully",
+      });
+
+    } catch (error) {
+
+      res.status(500).json({
+        message:
+          error.message,
+      });
+    }
+  };

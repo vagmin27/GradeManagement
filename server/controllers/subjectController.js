@@ -10,13 +10,18 @@ export const addSubject =
 
       const {
         name,
+        subjectId,
         code,
         faculty,
+        hardness,
       } = req.body;
 
       const existingSubject =
         await Subject.findOne({
-          code,
+          $or: [
+            { code },
+            { subjectId },
+          ],
         });
 
       if (existingSubject) {
@@ -32,9 +37,13 @@ export const addSubject =
 
           name,
 
+          subjectId,
+
           code,
 
           faculty,
+
+          hardness,
         });
 
       res.status(201).json(

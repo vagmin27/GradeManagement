@@ -16,6 +16,7 @@ export const register = async (
 
     const {
       name,
+      studentId,
       email,
       password,
     } = req.body;
@@ -42,6 +43,7 @@ export const register = async (
     const user =
       await User.create({
         name,
+        studentId,
         email,
         password:
           hashedPassword,
@@ -73,13 +75,20 @@ export const login = async (
   try {
 
     const {
-      email,
+      loginId,
       password,
     } = req.body;
 
     const user =
       await User.findOne({
-        email,
+        $or: [
+          {
+            email: loginId,
+          },
+          {
+            studentId: loginId,
+          },
+        ],
       });
 
     if (!user) {

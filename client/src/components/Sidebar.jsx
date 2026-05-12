@@ -1,9 +1,8 @@
 import { Link } from "react-router-dom";
 
 function Sidebar() {
-
   return (
-    <div className="fixed left-0 top-0 w-[260px] h-screen bg-gradient-to-b from-blue-700 to-blue-900 text-white shadow-2xl z-50">
+    <div className="w-full h-full bg-gradient-to-b from-blue-700 to-blue-900 text-white shadow-2xl">
 
       {/* LOGO */}
 

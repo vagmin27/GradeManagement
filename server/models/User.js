@@ -35,6 +35,11 @@ const userSchema =
 
     rollNumber: String,
 
+    studentId: {
+      type: String,
+      unique: true,
+    },
+
     cgpa: {
       type: Number,
       default: 0,

@@ -14,6 +14,7 @@ function Register() {
   const [form, setForm] =
     useState({
       name: "",
+      studentId: "",
       email: "",
       password: "",
     });
@@ -35,6 +36,7 @@ function Register() {
 
     if (
       !form.name ||
+      !form.studentId ||
       !form.email ||
       !form.password
     ) {
@@ -97,6 +99,8 @@ function Register() {
           </div>
         )}
 
+        {/* NAME */}
+
         <div className="mb-4">
 
           <label className="block mb-2 font-medium">
@@ -117,6 +121,30 @@ function Register() {
 
         </div>
 
+        {/* STUDENT ID */}
+
+        <div className="mb-4">
+
+          <label className="block mb-2 font-medium">
+            Student ID
+          </label>
+
+          <input
+            type="text"
+            placeholder="Enter Student ID"
+            className="w-full border border-gray-300 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+            onChange={(e) =>
+              setForm({
+                ...form,
+                studentId: e.target.value,
+              })
+            }
+          />
+
+        </div>
+
+        {/* EMAIL */}
+
         <div className="mb-4">
 
           <label className="block mb-2 font-medium">
@@ -136,6 +164,8 @@ function Register() {
           />
 
         </div>
+
+        {/* PASSWORD */}
 
         <div className="mb-6">
 
@@ -180,6 +210,8 @@ function Register() {
           </div>
 
         </div>
+
+        {/* BUTTON */}
 
         <button
           disabled={loading}

@@ -48,4 +48,9 @@ router.put(
   updateSubject
 );
 
+router.delete(
+  "/:id",
+  deleteSubject
+);
+
 export default router;

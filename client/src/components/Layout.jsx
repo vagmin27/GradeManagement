@@ -1,23 +1,27 @@
 import Sidebar from "./Sidebar";
-
 import Navbar from "./Navbar";
 
 function Layout({ children }) {
-
   return (
     <div className="flex min-h-screen bg-gray-100">
 
       {/* SIDEBAR */}
 
-      <Sidebar />
+      <div className="w-[260px] flex-shrink-0">
+        <Sidebar />
+      </div>
 
-      {/* MAIN CONTENT */}
+      {/* RIGHT SIDE */}
 
-      <div className="flex-1 ml-[260px]">
+      <div className="flex-1 min-w-0 flex flex-col">
+
+        {/* NAVBAR */}
 
         <Navbar />
 
-        <main className="p-8">
+        {/* CONTENT */}
+
+        <main className="flex-1 p-8 overflow-x-hidden">
           {children}
         </main>
 
